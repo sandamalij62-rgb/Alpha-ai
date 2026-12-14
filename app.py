@@ -1,7 +1,19 @@
 import os
 import chainlit as cl
 from groq import Groq
+import chainlit as cl
 
+@cl.on_chat_start
+async def start():
+   await cl.Message(content="ආයුබෝවන්! මම ඔබේ ගණක යන්ත්‍රයයි. ඕනෑම ගණිත ගැටළුවක් (උදා: 10 + 5) ඇතුළත් කරන්න.").send()
+
+@cl.on_message
+async def main(message: cl.Message):
+   try:
+       result = eval(message.content)
+       await cl.Message(content=f"පිළිතුර: {result}").send()
+   except Exception:
+       await cl.Message(content="කරුණාකර නිවැරදි ගණිත ප්‍රකාශනයක් ඇතුළත් කරන්න (උදා: 5 * 5).").send()
 # Groq Client එක (API Key එක Environment Variable එකෙන් ගනී)
 client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
